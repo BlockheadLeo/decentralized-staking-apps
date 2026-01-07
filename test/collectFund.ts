@@ -21,6 +21,7 @@ describe("CollectFund", function () {
     collectFund = await CollectFund.deploy(await mockReceiver.getAddress());
   });
 
+  
   describe("stake", function () {
     it("Should allow users to stake ETH", async function () {
       const stakeAmount = hre.ethers.parseEther("1");
@@ -32,6 +33,7 @@ describe("CollectFund", function () {
     });
   });
 
+  
   describe("timeLeft", function() {
     it("should return correct time remaining", async function() {
       const timeRemaining = await collectFund.timeLeft();
@@ -54,43 +56,55 @@ describe("CollectFund", function () {
     it("Should transfer funds to receiver contract after deadline if it reaches the threshold", async function() {
       const threshold = await collectFund.threshold();
       await collectFund.connect(user1).stake({ value: threshold });
+      const receiverBalanceBefore = await hre.ethers.provider.getBalance(await mockReceiver.getAddress());
       const deadline = await collectFund.deadline();
       await time.increaseTo(deadline + 1n);
 
-      expect(collectFund.execute()).to.emit(collectFund, "Execute");
+      await expect(collectFund.execute()).to.emit(collectFund, "Execute");
 
-      const receiverBalance = await hre.ethers.provider.getBalance(mockReceiver);
-      expect(receiverBalance).to.equal(threshold);
-
+      const receiverBalanceAfter = await hre.ethers.provider.getBalance(await mockReceiver.getAddress());
+      expect(receiverBalanceAfter).to.equal(threshold + receiverBalanceBefore);
     })
 
     it("Should revert before deadline", async function() {
-      await expect(collectFund.execute()).to.be.revertedWith("Deadline not reached yet");
+      await expect(collectFund.execute()).to.be.revertedWith("deadline has not passed yet");
     })
 
     it("Should open for withdrawal if the threshold is not met after deadline", async function() {
       const threshold = await collectFund.threshold();
-      const stakeAmount = hre.ethers.parseEther("1");
-      await collectFund.connect(user1).stake({ value: stakeAmount });
+      await collectFund.connect(user1).stake({ value: threshold / 2n });
       const deadline = await collectFund.deadline();
       await time.increaseTo(deadline + 1n);
 
       await collectFund.execute();
 
-      expect(collectFund.openForWithdrawal).to.be.true;
+      expect(await collectFund.openForWithdrawal()).to.be.true;
     })
 
   });
 
+
   describe("withdrawal", function() {
     it("Should allow users to withdraw their stake if threshold is not met", async function() {
-      const stakeAmount = await collectFund.balances(user1.address);
+      const threshold = await collectFund.threshold();
+      const stakeAmount = threshold / 2n;
+      await collectFund.connect(user1).stake({ value: stakeAmount });
+      const deadline = await collectFund.deadline();
+      await time.increaseTo(deadline + 1n);
+      await collectFund.execute();
       await expect(collectFund.connect(user1).withdrawal()).to.emit(collectFund, "Withdraw");
       expect(await collectFund.balances(user1.address)).to.equal(0);
   })
 
-    it("Should revert withdrawal if nothing to withdraw", async function() {
-      await expect(collectFund.connect(user1).withdrawal()).to.be.revertedWith("Nothing to withdraw");
+    it("Should revert on double withdrawal", async function() {
+      const threshold = await collectFund.threshold();
+      const stakeAmount = threshold / 2n;
+      await collectFund.connect(user1).stake({ value: stakeAmount });
+      const deadline = await collectFund.deadline();
+      await time.increaseTo(deadline + 1n);
+      await collectFund.execute();
+      await collectFund.connect(user1).withdrawal();
+      await expect(collectFund.connect(user1).withdrawal()).to.be.revertedWith("nothing to withdraw");
     })
 
     it("Should not allow withdrawal if threshold is met", async function() {
@@ -99,7 +113,7 @@ describe("CollectFund", function () {
       const deadline = await collectFund.deadline();
       await time.increaseTo(deadline + 1n);
       await collectFund.execute();
-      await expect(collectFund.connect(user1).withdrawal()).to.be.revertedWith("not open for Withdrawal yet");
+      await expect(collectFund.connect(user1).withdrawal()).to.be.revertedWith("not open for withdrawal yet");
     })
 
 
