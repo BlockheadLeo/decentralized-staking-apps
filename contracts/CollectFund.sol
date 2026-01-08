@@ -25,7 +25,11 @@ contract CollectFund {
     }
     
 
-    function stake() public payable {
+    function stake() external payable {
+        _stake();
+    }
+    
+    function _stake() internal {
         require(msg.value > 0, "must send some ether");
         require(deadline > block.timestamp, "deadline has passed");
         balances[msg.sender] += msg.value; 
@@ -70,7 +74,7 @@ contract CollectFund {
 
 
     receive() external payable {
-        stake();
+        _stake();
     }
 
 }

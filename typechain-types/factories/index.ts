@@ -2,5 +2,4 @@
 /* tslint:disable */
 /* eslint-disable */
 export * as collectFundSol from "./CollectFund.sol";
-export * as contractSol from "./contract.sol";
 export { MockReceiver__factory } from "./MockReceiver__factory";

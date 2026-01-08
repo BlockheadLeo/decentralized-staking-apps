@@ -22,14 +22,6 @@ declare module "hardhat/types/runtime" {
       signerOrOptions?: ethers.Signer | FactoryOptions
     ): Promise<Contracts.IReceiver__factory>;
     getContractFactory(
-      name: "CollectFund",
-      signerOrOptions?: ethers.Signer | FactoryOptions
-    ): Promise<Contracts.CollectFund__factory>;
-    getContractFactory(
-      name: "IReceiver",
-      signerOrOptions?: ethers.Signer | FactoryOptions
-    ): Promise<Contracts.IReceiver__factory>;
-    getContractFactory(
       name: "MockReceiver",
       signerOrOptions?: ethers.Signer | FactoryOptions
     ): Promise<Contracts.MockReceiver__factory>;
@@ -45,16 +37,6 @@ declare module "hardhat/types/runtime" {
       signer?: ethers.Signer
     ): Promise<Contracts.IReceiver>;
     getContractAt(
-      name: "CollectFund",
-      address: string | ethers.Addressable,
-      signer?: ethers.Signer
-    ): Promise<Contracts.CollectFund>;
-    getContractAt(
-      name: "IReceiver",
-      address: string | ethers.Addressable,
-      signer?: ethers.Signer
-    ): Promise<Contracts.IReceiver>;
-    getContractAt(
       name: "MockReceiver",
       address: string | ethers.Addressable,
       signer?: ethers.Signer
@@ -69,28 +51,10 @@ declare module "hardhat/types/runtime" {
       signerOrOptions?: ethers.Signer | DeployContractOptions
     ): Promise<Contracts.IReceiver>;
     deployContract(
-      name: "CollectFund",
-      signerOrOptions?: ethers.Signer | DeployContractOptions
-    ): Promise<Contracts.CollectFund>;
-    deployContract(
-      name: "IReceiver",
-      signerOrOptions?: ethers.Signer | DeployContractOptions
-    ): Promise<Contracts.IReceiver>;
-    deployContract(
       name: "MockReceiver",
       signerOrOptions?: ethers.Signer | DeployContractOptions
     ): Promise<Contracts.MockReceiver>;
 
-    deployContract(
-      name: "CollectFund",
-      args: any[],
-      signerOrOptions?: ethers.Signer | DeployContractOptions
-    ): Promise<Contracts.CollectFund>;
-    deployContract(
-      name: "IReceiver",
-      args: any[],
-      signerOrOptions?: ethers.Signer | DeployContractOptions
-    ): Promise<Contracts.IReceiver>;
     deployContract(
       name: "CollectFund",
       args: any[],

@@ -3,8 +3,6 @@
 /* eslint-disable */
 import type * as collectFundSol from "./CollectFund.sol";
 export type { collectFundSol };
-import type * as contractSol from "./contract.sol";
-export type { contractSol };
 export type { MockReceiver } from "./MockReceiver";
 export * as factories from "./factories";
 export type { CollectFund } from "./CollectFund.sol/CollectFund";
