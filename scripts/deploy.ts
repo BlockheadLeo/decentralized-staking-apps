@@ -34,6 +34,7 @@ async function main() {
     console.log("CollectFund:", collectFundAddress);
     console.log("MockReceiver:", receiverAddress);
 
+};
 
 // Execute
     main()
@@ -44,5 +45,5 @@ async function main() {
     });
 
 
-};
+
 
