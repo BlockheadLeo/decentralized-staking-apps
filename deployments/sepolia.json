@@ -1,0 +1,23 @@
+
+
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployedAt": "Jan-10-2026 10:25:48 AM UTC",
+  "deployer": "0xa1b68a6eE5a921b179bB8f7080EbAc3E28005b47",
+  "contracts": {
+    "MockReceiver": {
+      "address": "0xe2AFe82722cb1A2E7eD65Df5207b3cd4d9422A32",
+      "verified": true,
+      "etherscan": "https://sepolia.etherscan.io/address/0xe2AFe82722cb1A2E7eD65Df5207b3cd4d9422A32"
+    },
+    "CollectFund": {
+      "address": "0x9ef411b9D3F997e9cA21e0EA64FEE9bd659F7542",
+      "verified": true,
+      "etherscan": "https://sepolia.etherscan.io/address/0x9ef411b9D3F997e9cA21e0EA64FEE9bd659F7542",
+      "constructorArgs": {
+        "receiverContract": "0xe2AFe82722cb1A2E7eD65Df5207b3cd4d9422A32"
+      }
+    }
+  }
+}
