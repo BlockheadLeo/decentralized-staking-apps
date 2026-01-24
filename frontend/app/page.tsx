@@ -1,4 +1,6 @@
-import { useState } from "react";
+"use client";
+
+import { useState, useEffect } from "react";
 import { useAccount, useReadContract, useWriteContract, useWaitForTransactionReceipt } from 'wagmi';
 import { CONTRACT_ADDRESSES } from "./wagmi";
 import { parseEther, formatEther } from "viem";
@@ -8,8 +10,14 @@ import { ConnectButton } from '@rainbow-me/rainbowkit'
 
 export default function Home() {
   const [stakeAmount, setStakeAmount] = useState("");
+  const [mounted, setMounted] = useState(false);
 
   const { address, isConnected } = useAccount();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
 
   // Read contract data 
   const { data: threshold } = useReadContract({
@@ -46,7 +54,23 @@ export default function Home() {
     })
   }
 
-  return (
+  if(!mounted) {
+    return (
+    <main className="min-h-screen p-8 bg-gradient-to-br from-blue-50 to-indigo-100">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex justify-between items-center mb-8">
+            <h1 className="text-4xl font-bold text-gray-800">Crowdfunding DApp</h1>
+            <div className="bg-gray-200 h-10 w-40 rounded-lg animate-pulse"></div>
+          </div>
+          <div className="bg-white rounded-lg shadow-lg p-8 text-center">
+            <p className="text-gray-600 text-lg">Loading...</p>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+    return (
     <main className="min-h-screen p-8 bg-gradient-to-br from-blue-50 to-indigo-100">
       <div className="max-w-4xl mx-auto">
         {/* Header */} 
@@ -89,7 +113,7 @@ export default function Home() {
                   value={stakeAmount}
                   placeholder="0.01"
                   onChange={e => setStakeAmount(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-800"
                 />
               </div>
 
